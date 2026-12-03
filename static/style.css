@@ -1,0 +1,625 @@
+/* =========================
+   Global Styles
+   ========================= */
+
+:root {
+    --primary: #214f7b;
+    --primary-dark: #142d45;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce3ea;
+    --success: #16804a;
+    --danger: #b54747;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   Header
+   ========================= */
+
+.header {
+    background-color: var(--primary-dark);
+    color: white;
+    padding: 16px 24px;
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.intro {
+    margin-bottom: 16px;
+}
+
+.intro h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* =========================
+   Main Layout
+   ========================= */
+.container {
+    max-width: 1000px;
+    margin: 16px auto;
+    padding: 0 24px;
+}
+
+.notice {
+    background-color: #fff8e8;
+    color: #92600c;
+    border: 1px solid #f0dfb6;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+
+/* =========================
+   Input Method Tabs
+   ========================= */
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.tab {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+}
+
+.tab strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.tab span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tab:hover {
+    background-color: #f8fafc;
+}
+
+.tab.active {
+    background-color: #edf4fc;
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.tab.active strong {
+    color: var(--primary);
+}
+
+
+/* =========================
+   Form Styles
+   ========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+    color: var(--text);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #93b4d5;
+    border-color: var(--primary);
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+}
+
+.primary-button {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-dark);
+}
+
+button:focus-visible {
+    outline: 3px solid #93b4d5;
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   File Upload
+   ========================= */
+
+.upload-area {
+    border: 2px dashed #b5c3d1;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    padding: 32px 20px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.upload-area label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.upload-area p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.upload-area input {
+    max-width: 100%;
+    font-size: 14px;
+}
+
+.upload-area input::file-selector-button {
+    background-color: #e8eef5;
+    color: var(--primary);
+    border: none;
+    padding: 9px 14px;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* =========================
+   Allocation Results
+   ========================= */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background-color: var(--background);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: var(--primary-dark);
+}
+
+.stat-card.assigned strong {
+    color: var(--success);
+}
+
+.stat-card.unassigned strong {
+    color: var(--danger);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================
+   Footer
+   ========================= */
+
+footer {
+    text-align: center;
+    padding: 10px 20px 28px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   Responsive Layout
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .form-grid,
+    .tabs {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================
+   Dynamic Results Table
+   ========================= */
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 24px;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.results-table th {
+    background-color: var(--background);
+    color: var(--text);
+    text-align: left;
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.results-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.results-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.results-table td:last-child {
+    min-width: 160px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   Allocation Status
+   ========================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status.assigned {
+    background-color: #e7f5ec;
+    color: var(--success);
+}
+
+.status.unassigned {
+    background-color: #fce8e8;
+    color: var(--danger);
+}
+
+
+/* =========================
+   Error Messages
+   ========================= */
+
+.error-message {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background-color: #fce8e8;
+    border: 1px solid #efb4b4;
+    border-radius: 6px;
+    color: #a12626;
+    font-size: 14px;
+}
+
+
+/* =========================
+   Multiple Household Forms
+   ========================= */
+
+.household-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 18px;
+    background-color: #f8fafc;
+}
+
+.household-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.household-title {
+    margin: 0;
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.household-card .form-group input,
+.household-card .form-group select {
+    display: block;
+    margin-top: 7px;
+}
+
+.remove-household-button {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remove-household-button:hover {
+    text-decoration: underline;
+}
+
+.add-household-button {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed var(--primary);
+    border-radius: 7px;
+    background-color: white;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-household-button {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background-color: white;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.household-summary {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0 18px;
+}
+/* Compact Dashboard Layout */
+
+.container {
+    margin: 20px auto;
+}
+
+.panel {
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.notice {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.tabs {
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.tab {
+    padding: 12px 16px;
+}
+
+.household-card {
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.household-header {
+    margin-bottom: 12px;
+}
+
+.form-grid {
+    gap: 12px 16px;
+    margin-bottom: 14px;
+}
+
+.form-group {
+    gap: 4px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 8px 10px;
+}
+
+.household-card .form-group input,
+.household-card .form-group select {
+    margin-top: 4px;
+}
+
+.household-card h3 {
+    margin-bottom: 8px;
+}
+
+.checkbox-group {
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.checkbox-group input {
+    margin: 0;
+}
+
+.household-summary {
+    margin: 8px 0 12px;
+}
+
+.primary-button {
+    padding: 10px 16px;
+}
+

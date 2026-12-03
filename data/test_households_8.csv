@@ -1,0 +1,9 @@
+id,lat,lon,size,has_pets,special_needs,priority,county,zip_code
+HH001,25.7617,-80.1918,4,false,false,0,Miami-Dade,33130
+HH002,27.9506,-82.4572,1,true,false,0,Hillsborough,33602
+HH003,27.4989,-82.5748,1,false,true,0,Manatee,34205
+HH004,25.7907,-80.13,1,false,false,0,Miami-Dade,33139
+HH005,28.01,-82.46,3,true,true,0,Hillsborough,33612
+HH006,27.4989,-82.5748,6,false,false,0,Manatee,34205
+HH007,27.9506,-82.4572,2,true,false,0,Hillsborough,33602
+HH008,25.8095,-80.2249,5,false,true,0,Miami-Dade,33130
