@@ -1,0 +1,19 @@
+test_id,scenario,household_id,household_size,shelter_id,shelter_name,distance_km,assignment_status,notes
+TC-01,Baseline allocation,HH001,4,FEMA-134968,Shenandoah MS,3.69,ASSIGNED,
+TC-01,Baseline allocation,HH002,1,Hillsborough County-43,Middleton High School,4.94,ASSIGNED,
+TC-01,Baseline allocation,HH003,1,,,,UNASSIGNED,no special-needs shelter within 40 km
+TC-01,Baseline allocation,HH004,1,FEMA-135142,Hartner ES,7.38,ASSIGNED,
+TC-01,Baseline allocation,HH005,3,Hillsborough County-15,Greco Middle,9.66,ASSIGNED,
+TC-01,Baseline allocation,HH006,6,Manatee-22,Rogers Garden Elementary School,1.46,ASSIGNED,
+TC-01,Baseline allocation,HH007,2,Hillsborough County-43,Middleton High School,4.94,ASSIGNED,
+TC-01,Baseline allocation,HH008,5,FEMA-333078,Miami Jackson HS Special Needs,0.00,ASSIGNED,
+TC-02,Household capacity restriction,HH001,4,FEMA-135142,Hartner ES,4.79,ASSIGNED,
+TC-03,Closed shelter exclusion,HH004,1,FEMA-135075,Miami Edison Senior HS,8.78,ASSIGNED,
+TC-04,Strict pet accommodation,HH001,4,FEMA-134968,Shenandoah MS,3.69,ASSIGNED,
+TC-04,Strict pet accommodation,HH002,1,Hillsborough County-43,Middleton High School,4.94,ASSIGNED,
+TC-04,Strict pet accommodation,HH003,1,,,,UNASSIGNED,no special-needs shelter within 40 km
+TC-04,Strict pet accommodation,HH004,1,FEMA-135142,Hartner ES,7.38,ASSIGNED,
+TC-04,Strict pet accommodation,HH005,3,Hillsborough County-15,Greco Middle,9.66,ASSIGNED,
+TC-04,Strict pet accommodation,HH006,6,Manatee-22,Rogers Garden Elementary School,1.46,ASSIGNED,
+TC-04,Strict pet accommodation,HH007,2,Hillsborough County-43,Middleton High School,4.94,ASSIGNED,
+TC-04,Strict pet accommodation,HH008,5,FEMA-333078,Miami Jackson HS Special Needs,0.00,ASSIGNED,

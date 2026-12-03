@@ -1,0 +1,3 @@
+Shelter_id,ShelterID,ShelterName,Address1,City,County,State,ZipCode,FacilityUsage,EvacuationCapacity,PostImpactCapacity,SpecialNeeds,PetFriendly,Latitude,Longitude,ShelterStatus,OBJECTID,facility_type,Address,DataID,ReportedAvailabiliy,ShelterCapacity,CapacityDifference,GlobalID,Phone,Elevation,ShelterType,RiskCapacity,HostReceptionCapacity,ShelterNumber,EvacuationZone,LastUpdate,OpenPhase
+134968,FEMA-134968,Shenandoah MS,1023 SW 21ST AVE,Miami,Miami-Dade,FL,33135,EVAC,3,0,,,25.7632854,-80.22856966,CLOSED,661206,SHELTER,"1023 SW 21ST AVE, MIAMI, FL 33135",,,,,,,,,,,,,,
+135142,FEMA-135142,Hartner ES,401 NW 29TH ST,Miami,Miami-Dade,FL,33127,EVAC,10,0,,,25.80376388,-80.20224651,CLOSED,661809,SHELTER,"401 NW 29TH ST, Miami, FL 33127",,,,,,,,,,,,,,

@@ -1,0 +1,6 @@
+test_id,scenario,expected_result,actual_result,status,total_households,assigned,unassigned,details
+TC-01,Baseline allocation,7 of 8 households assigned; HH003 unassigned,"7 assigned, 1 unassigned",PASS,8,7,1,All expected conditions satisfied
+TC-02,Household capacity restriction,HH001 assigned intact to Hartner ES,"1 assigned, 0 unassigned",PASS,1,1,0,All expected conditions satisfied
+TC-03,Closed shelter exclusion,HH004 assigned to Miami Edison Senior HS,"1 assigned, 0 unassigned",PASS,1,1,0,All expected conditions satisfied
+TC-04,Strict pet accommodation,Pet households assigned only to pet-friendly shelters,"7 assigned, 1 unassigned",PASS,8,7,1,All expected conditions satisfied
+TC-05,No suitable shelter,HH005 remains unassigned,,NOT RUN,,,,Missing files: test_shelters_no_match.csv

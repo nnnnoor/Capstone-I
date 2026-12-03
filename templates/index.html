@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Shelter Allocation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body
+    data-request-type="{{ request_type }}"
+    data-show-results="{{ 'true' if results or error else 'false' }}"
+>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>Emergency Shelter Allocation</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+        <h2>Florida Shelter Allocation System</h2>
+        <p>
+            Submit household information to identify shelters
+            based on location, capacity and accommodation
+            requirements.
+        </p>
+        </section>
+
+        <!-- Prototype disclaimer -->
+        <div class="notice">
+            <strong>Planning prototype:</strong>
+            Shelter availability is not verified in real time.
+        </div>
+
+        <!-- Allocation Request -->
+        <section class="panel">
+
+            <h2>Allocation Request</h2>
+            <!-- Input method selection -->
+            <div class="tabs">
+
+                <button type="button"
+                        class="tab active"
+                        id="individual-tab"
+                        onclick="switchTab('individual')">
+
+                    <strong>Manual Request</strong>
+                    <span>Enter one or more households</span>
+
+                </button>
+
+                <button type="button"
+                        class="tab"
+                        id="batch-tab"
+                        onclick="switchTab('batch')">
+
+                    <strong>Batch Allocation</strong>
+                    <span>Upload multiple household requests</span>
+
+                </button>
+
+            </div>
+
+            <!-- Manual Request Form -->
+            <div id="individual-panel">
+
+                <form method="POST" action="/">
+
+                    <input type="hidden"
+                        name="request_type"
+                        value="individual">
+
+                    <div id="households-container"></div>
+
+                    <button type="button"
+                            class="add-household-button"
+                            onclick="addHousehold()">
+                        + Add Household
+                    </button>
+
+                    <p id="household-summary" class="household-summary">
+                        1 household
+                    </p>
+
+                    <button type="submit" class="primary-button">
+                        Find Shelters
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Reusable Household Form -->
+            <template id="household-template">
+
+                <div class="household-card">
+
+                    <div class="household-header">
+
+                        <h3 class="household-title">Household</h3>
+
+                        <button type="button"
+                                class="remove-household-button"
+                                onclick="removeHousehold(this)">
+                            Remove
+                        </button>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>
+                                Latitude
+
+                                <input type="number"
+                                    name="lat"
+                                    step="any"
+                                    min="24.3"
+                                    max="31.1"
+                                    placeholder="25.7617"
+                                    required>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Longitude
+
+                                <input type="number"
+                                    name="lon"
+                                    step="any"
+                                    min="-87.7"
+                                    max="-79.8"
+                                    placeholder="-80.1918"
+                                    required>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Household Size
+
+                                <input type="number"
+                                    name="size"
+                                    min="1"
+                                    value="1"
+                                    required>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Priority
+
+                                <select name="priority">
+                                    <option value="0">Standard</option>
+                                    <option value="1">High Priority</option>
+                                </select>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <h3>Accommodation Requirements</h3>
+
+                    <div class="checkbox-group">
+
+                        <label>
+                            <input type="checkbox" class="pets-checkbox">
+                            Pet-friendly shelter
+                        </label>
+
+                        <input type="hidden" name="has_pets" value="0">
+
+                        <label>
+                            <input type="checkbox" class="special-checkbox">
+                            Special needs accommodation
+                        </label>
+
+                        <input type="hidden" name="special_needs" value="0">
+
+                    </div>
+
+                </div>
+
+            </template>
+
+            <!-- Batch Allocation Form -->
+            <div id="batch-panel" hidden>
+
+                <form method="POST"
+                      action="/"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden"
+                           name="request_type"
+                           value="batch">
+
+                    <h3>Upload Household Requests</h3>
+
+                    <div class="upload-area">
+
+                        <label for="household_file">
+                            Select a household CSV file
+                        </label>
+
+                        <p>
+                            Upload a CSV containing household
+                            locations, sizes and accommodation requirements.
+                        </p>
+
+                        <input type="file"
+                               id="household_file"
+                               name="household_file"
+                               accept=".csv"
+                               required>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Run Allocation
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Allocation Results -->
+        <section class="panel" id="allocation-results">
+
+            <h2>Allocation Results</h2>
+
+            <div class="statistics">
+
+                <div class="stat-card">
+                    <span>Total Requests</span>
+                    <strong>{{ total }}</strong>
+                </div>
+
+                <div class="stat-card assigned">
+                    <span>Assigned</span>
+                    <strong>{{ assigned }}</strong>
+                </div>
+
+                <div class="stat-card unassigned">
+                    <span>Unassigned</span>
+                    <strong>{{ unassigned }}</strong>
+                </div>
+
+            </div>
+
+            {% if error %}
+
+                <div class="error-message" role="alert">
+                    {{ error }}
+                </div>
+
+            {% elif results %}
+
+                <div class="table-container">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Household</th>
+                                <th>People</th>
+                                <th>Assigned Shelter</th>
+                                <th>County</th>
+                                <th>Distance</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for result in results %}
+
+                            <tr>
+                                <td>{{ result.household_id }}</td>
+
+                                <td>{{ result.size }}</td>
+
+                                <td>
+                                    {{ result.shelter_name or "—" }}
+                                </td>
+
+                                <td>
+                                    {{ result.county or "—" }}
+                                </td>
+
+                                <td>
+                                    {% if result.distance is not none %}
+                                        {{ result.distance }} km
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="status {{ result.status | lower }}">
+                                        {{ result.status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ result.note or "—" }}
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No allocation results yet</h3>
+
+                    <p>
+                        Submit a household request to view results here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        Emergency Shelter Allocation System | Academic Prototype
+    </footer>
+
+    <!-- Switch between input methods -->
+
+    <script>
+        function switchTab(mode) {
+
+            document.getElementById("individual-panel").hidden =
+                mode !== "individual";
+
+            document.getElementById("batch-panel").hidden =
+                mode !== "batch";
+
+            document.getElementById("individual-tab")
+                .classList.toggle("active", mode === "individual");
+
+            document.getElementById("batch-tab")
+                .classList.toggle("active", mode === "batch");
+        }
+
+        // Restore the selected input method
+        const requestType = document.body.dataset.requestType;
+        switchTab(requestType || "individual");
+
+        // Scroll to the results after allocation
+        const showResults = document.body.dataset.showResults === "true";
+
+        if (showResults) {
+            document.getElementById("allocation-results")
+                .scrollIntoView({ behavior: "smooth" });
+        }
+
+// Add a new household form
+function addHousehold() {
+
+    const template = document.getElementById("household-template");
+    const container = document.getElementById("households-container");
+
+    const clone = template.content.cloneNode(true);
+    const card = clone.querySelector(".household-card");
+
+    // Synchronize checkbox values with hidden inputs
+    card.querySelector(".pets-checkbox")
+        .addEventListener("change", function () {
+
+            card.querySelector('[name="has_pets"]').value =
+                this.checked ? "1" : "0";
+        });
+
+    card.querySelector(".special-checkbox")
+        .addEventListener("change", function () {
+
+            card.querySelector('[name="special_needs"]').value =
+                this.checked ? "1" : "0";
+        });
+
+    container.appendChild(clone);
+
+    updateHouseholds();
+}
+
+
+// Remove an existing household
+function removeHousehold(button) {
+
+    const households = document.querySelectorAll(".household-card");
+
+    if (households.length > 1) {
+
+        button.closest(".household-card").remove();
+
+        updateHouseholds();
+    }
+}
+// Update household numbers and summary
+function updateHouseholds() {
+
+    const households = document.querySelectorAll(".household-card");
+
+    households.forEach((household, index) => {
+
+        household.querySelector(".household-title").textContent =
+            `Household ${index + 1}`;
+
+        household.querySelector(".remove-household-button").hidden =
+            households.length === 1;
+    });
+
+    document.getElementById("household-summary").textContent =
+        `${households.length} household(s)`;
+}
+// Display the first household when the page loads
+addHousehold();
+    </script>
+
+
+</body>
+</html>
